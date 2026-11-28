@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThermoSim Studio | Engineering Simulation</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/results.css">
+    <link rel="stylesheet" href="css/thermal-visualization.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">T</div>
+            <div>
+                <h2>ThermoSim</h2>
+                <span>STUDIO</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <button class="nav-item active" data-page="dashboard">
+                Dashboard
+            </button>
+
+            <button class="nav-item" data-page="geometry">
+                Geometry Viewer
+            </button>
+
+            <button class="nav-item" data-page="mesh">
+                Mesh Viewer
+            </button>
+
+            <button class="nav-item" data-page="fem">
+    FEM Solver
+</button>
+
+<button class="nav-item" data-page="fdm">
+    FDM Solver
+</button>
+
+<button class="nav-item" data-page="fvm">
+    FVM Solver
+</button>
+
+            <button class="nav-item" data-page="results">
+                Results & Comparison
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-card">
+                <div class="system-indicator"></div>
+                <div>
+                    <strong>Simulation Engine</strong>
+                    <span id="sidebar-status">Checking connection...</span>
+                </div>
+            </div>
+
+            <div class="version">THERMOSIM STUDIO | v1.0.0</div>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span class="separator">/</span>
+                <strong id="breadcrumb-title">Dashboard</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="server-status">
+                    <span class="status-dot" id="status-dot"></span>
+                    <span id="connection-label">Connecting...</span>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">TS</div>
+                    <div class="profile-text">
+                        <strong>Simulation Workspace</strong>
+                        <span>Engineering Environment</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="dashboard-page" id="dashboard-page">
+
+            <div class="welcome-section">
+
+                <div>
+                    <div class="eyebrow">ENGINEERING SIMULATION PLATFORM</div>
+                    <h1>Simulation <span>Dashboard</span></h1>
+                    <p>
+                        Monitor your thermal simulation environment,
+                        computational mesh and solver performance.
+                    </p>
+                </div>
+
+                <div class="welcome-actions">
+                    <div class="live-badge">
+                        <span></span> LIVE SYSTEM
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>System Overview</h2>
+                    <p>Real-time backend and simulation information</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        
+                        <span class="stat-label">GEOMETRY VOLUME</span>
+                    </div>
+                    <div class="stat-value" id="geometry-volume">--</div>
+                    <div class="stat-footer">mm³ | Generated geometry</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        
+                        <span class="stat-label">MESH NODES</span>
+                    </div>
+                    <div class="stat-value" id="mesh-nodes">--</div>
+                    <div class="stat-footer">Computational grid nodes</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        
+                        <span class="stat-label">MESH ELEMENTS</span>
+                    </div>
+                    <div class="stat-value" id="mesh-elements">--</div>
+                    <div class="stat-footer">Tetrahedral elements</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        
+                        <span class="stat-label">CONTROL VOLUMES</span>
+                    </div>
+                    <div class="stat-value" id="control-volumes">--</div>
+                    <div class="stat-footer">Cell-centred solver volumes</div>
+                </div>
+
+            </div>
+
+            <div class="content-grid">
+
+                <div class="panel solver-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Numerical Solvers</h2>
+                            <p>Available thermal simulation methods</p>
+                        </div>
+                        <span class="panel-tag">3 METHODS</span>
+                    </div>
+
+                    <div class="solver-list">
+
+                        <div class="solver-item">
+                            <div class="solver-symbol fem-symbol">F</div>
+                            <div class="solver-info">
+                                <strong>Finite Element Method</strong>
+                                <span>Linear tetrahedral FEM</span>
+                            </div>
+                            <span class="solver-status">READY</span>
+                        </div>
+
+                        <div class="solver-item">
+                            <div class="solver-symbol fdm-symbol">D</div>
+                            <div class="solver-info">
+                                <strong>Finite Difference Method</strong>
+                                <span>Cell-centred FDM</span>
+                            </div>
+                            <span class="solver-status">READY</span>
+                        </div>
+
+                        <div class="solver-item">
+                            <div class="solver-symbol fvm-symbol">V</div>
+                            <div class="solver-info">
+                                <strong>Finite Volume Method</strong>
+                                <span>Cell-centred FVM</span>
+                            </div>
+                            <span class="solver-status">READY</span>
+                        </div>
+
+                    </div>
+
+                    <button class="primary-button" data-page="thermal">
+                        Open Solver Workspace 
+                    </button>
+
+                </div>
+
+                <div class="panel backend-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Backend Connection</h2>
+                            <p>C++ simulation engine</p>
+                        </div>
+                        
+                    </div>
+
+                    <div class="backend-status-box">
+                        <div class="backend-pulse" id="backend-pulse"></div>
+                        <div>
+                            <strong id="backend-title">Checking server...</strong>
+                            <span id="backend-description">Connecting to simulation engine</span>
+                        </div>
+                    </div>
+
+                    <div class="backend-details">
+                        <div>
+                            <span>HOST</span>
+                            <strong>127.0.0.1</strong>
+                        </div>
+                        <div>
+                            <span>PORT</span>
+                            <strong>8780</strong>
+                        </div>
+                        <div>
+                            <span>ENGINE</span>
+                            <strong>C++17</strong>
+                        </div>
+                        <div>
+                            <span>PROTOCOL</span>
+                            <strong>HTTP / JSON</strong>
+                        </div>
+                    </div>
+
+                    <button class="outline-button" id="refresh-connection">
+                         Refresh Connection
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="section-heading lower-heading">
+                <div>
+                    <h2>Simulation Modules</h2>
+                    <p>Explore the available engineering workspaces</p>
+                </div>
+            </div>
+
+            <div class="modules-grid">
+
+                <button class="module-card" data-page="geometry">
+                    
+                    <h3>Geometry Viewer</h3>
+                    <p>Generate and visualize finned thermal geometry.</p>
+                    <span>EXPLORE MODULE </span>
+                </button>
+
+                <button class="module-card" data-page="mesh">
+                    
+                    <h3>Mesh Viewer</h3>
+                    <p>Inspect computational mesh and grid statistics.</p>
+                    <span>EXPLORE MODULE </span>
+                </button>
+
+                <button class="module-card" data-page="fem">
+    
+    <h3>FEM Solver</h3>
+    <p>Run finite element thermal simulation.</p>
+    <span>EXPLORE MODULE →</span>
+</button>
+
+<button class="module-card" data-page="fdm">
+    
+    <h3>FDM Solver</h3>
+    <p>Run finite difference thermal simulation.</p>
+    <span>EXPLORE MODULE →</span>
+</button>
+
+<button class="module-card" data-page="fvm">
+    
+    <h3>FVM Solver</h3>
+    <p>Run finite volume thermal simulation.</p>
+    <span>EXPLORE MODULE →</span>
+</button>
+
+                <button class="module-card" data-page="results">
+                    
+                    <h3>Results & Comparison</h3>
+                    <p>Compare solver performance and export reports.</p>
+                    <span>EXPLORE MODULE </span>
+                </button>
+
+            </div>
+
+            <footer class="footer">
+                <span>ThermoSim Studio</span>
+                <span>Advanced Thermal Simulation Environment</span>
+            </footer>
+
+        </section>
+
+        <section id="geometry-page" class="module-page hidden">
+
+    <div class="module-header">
+        <div>
+            <div class="eyebrow">GEOMETRY ENGINEERING WORKSPACE</div>
+            <h1>Geometry <span>Viewer</span></h1>
+            <p>Configure, generate and inspect your thermal geometry in 3D.</p>
+        </div>
+        <div class="live-badge"><span></span> INTERACTIVE 3D</div>
+    </div>
+
+    <div class="geometry-layout">
+
+        <div class="panel geometry-viewport-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>3D Model Preview</h2>
+                    <p>Interactive finned heat sink geometry</p>
+                </div>
+                <span class="panel-tag">3D VIEWPORT</span>
+            </div>
+
+            <div class="geometry-viewport" id="geometry-viewport">
+                <div class="viewport-label">THERMOSIM | 3D PREVIEW</div>
+                <div class="viewport-loading" id="viewport-loading">
+                    Initializing 3D environment...
+                </div>
+                <div class="viewport-controls">
+                    <span>DRAG TO ROTATE</span>
+                    <span>SCROLL TO ZOOM</span>
+                </div>
+            </div>
+
+            <div class="viewport-toolbar">
+                <span id="geometry-view-status">Preview not generated</span>
+                <button id="reset-camera" class="small-button"> Reset View</button>
+            </div>
+
+        </div>
+
+        <div class="panel parameter-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Geometry Parameters</h2>
+                    <p>Customize model dimensions</p>
+                </div>
+            </div>
+
+            <div class="parameter-group">
+                <label for="geo-length">Length <span>mm</span></label>
+                <input type="number" id="geo-length" value="100" min="1" max="1000">
+            </div>
+
+            <div class="parameter-group">
+                <label for="geo-width">Width <span>mm</span></label>
+                <input type="number" id="geo-width" value="80" min="1" max="1000">
+            </div>
+
+            <div class="parameter-group">
+                <label for="geo-base">Base Thickness <span>mm</span></label>
+                <input type="number" id="geo-base" value="5" min="1" max="100">
+            </div>
+
+            <div class="parameter-group">
+                <label for="geo-fin-height">Fin Height <span>mm</span></label>
+                <input type="number" id="geo-fin-height" value="30" min="1" max="500">
+            </div>
+
+            <div class="parameter-group">
+                <label for="geo-fin-thickness">Fin Thickness <span>mm</span></label>
+                <input type="number" id="geo-fin-thickness" value="2" min="0.5" max="50" step="0.5">
+            </div>
+
+            <div class="parameter-group">
+                <label for="geo-fin-count">Number of Fins</label>
+                <input type="number" id="geo-fin-count" value="8" min="1" max="50">
+            </div>
+
+            <button id="generate-geometry" class="primary-button">
+                Generate Geometry 
+            </button>
+
+            <div class="parameter-note">
+                Geometry is generated and validated by the C++ backend.
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section-heading geometry-stats-heading">
+        <div>
+            <h2>Geometry Statistics</h2>
+            <p>Backend-generated geometry information</p>
+        </div>
+        <span class="panel-tag">LIVE API DATA</span>
+    </div>
+
+    <div class="stats-grid geometry-stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                
+                <span class="stat-label">VERTICES</span>
+            </div>
+            <div class="stat-value" id="geo-vertices">--</div>
+            <div class="stat-footer">Geometry vertex count</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                
+                <span class="stat-label">TRIANGLES</span>
+            </div>
+            <div class="stat-value" id="geo-triangles">--</div>
+            <div class="stat-footer">Surface triangles</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                
+                <span class="stat-label">VOLUME</span>
+            </div>
+            <div class="stat-value" id="geo-volume">--</div>
+            <div class="stat-footer">mm³ | Solid volume</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                
+                <span class="stat-label">SURFACE AREA</span>
+            </div>
+            <div class="stat-value" id="geo-surface">--</div>
+            <div class="stat-footer">mm² | Total surface area</div>
+        </div>
+
+    </div>
+
+    <div class="panel bounds-panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Bounding Box</h2>
+                <p>Spatial dimensions returned by the geometry engine</p>
+            </div>
+        </div>
+        <div class="bounds-grid">
+            <div><span>MINIMUM X</span><strong id="bound-min-x">--</strong></div>
+            <div><span>MINIMUM Y</span><strong id="bound-min-y">--</strong></div>
+            <div><span>MINIMUM Z</span><strong id="bound-min-z">--</strong></div>
+            <div><span>MAXIMUM X</span><strong id="bound-max-x">--</strong></div>
+            <div><span>MAXIMUM Y</span><strong id="bound-max-y">--</strong></div>
+            <div><span>MAXIMUM Z</span><strong id="bound-max-z">--</strong></div>
+        </div>
+    </div>
+
+</section>
+<section id="mesh-page" class="module-page hidden">
+
+    <div class="module-header">
+        <div>
+            <div class="eyebrow">COMPUTATIONAL MESH WORKSPACE</div>
+            <h1>Mesh <span>Viewer</span></h1>
+            <p>Generate and inspect structured computational grids for thermal analysis.</p>
+        </div>
+        <div class="live-badge"><span></span> MESH ENGINE</div>
+    </div>
+
+    <div class="geometry-layout">
+
+        <div class="panel geometry-viewport-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>3D Mesh Preview</h2>
+                    <p>Structured grid visualization</p>
+                </div>
+                <span class="panel-tag">3D VIEWPORT</span>
+            </div>
+
+            <div class="geometry-viewport" id="mesh-viewport">
+                <div class="viewport-label">THERMOSIM | COMPUTATIONAL GRID</div>
+                <div class="viewport-loading" id="mesh-loading">
+                    Initializing mesh environment...
+                </div>
+                <div class="viewport-controls">
+                    <span>DRAG TO ROTATE</span>
+                    <span>SCROLL TO ZOOM</span>
+                </div>
+            </div>
+
+            <div class="viewport-toolbar">
+                <span id="mesh-view-status">Mesh not generated</span>
+                <button id="mesh-reset-camera" class="small-button"> Reset View</button>
+            </div>
+
+        </div>
+
+        <div class="panel parameter-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Mesh Configuration</h2>
+                    <p>Configure computational grid resolution</p>
+                </div>
+            </div>
+
+            <div class="parameter-group">
+                <label for="mesh-cell-size">Target Cell Size <span>mm</span></label>
+                <input type="number" id="mesh-cell-size"
+                       value="5" min="0.5" max="50" step="0.5">
+            </div>
+
+            <div class="mesh-info-card">
+                
+                <div>
+                    <strong>Structured Grid</strong>
+                    <span>Coordinate-aligned nonuniform grid</span>
+                </div>
+            </div>
+
+            <div class="mesh-info-card">
+                
+                <div>
+                    <strong>Tetrahedral Elements</strong>
+                    <span>Six tetrahedra per occupied voxel</span>
+                </div>
+            </div>
+
+            <div class="mesh-info-card">
+                
+                <div>
+                    <strong>Volume Validation</strong>
+                    <span>Compare mesh and geometry volumes</span>
+                </div>
+            </div>
+
+            <button id="generate-mesh" class="primary-button">
+                Generate Mesh 
+            </button>
+
+            <div class="parameter-note">
+                Mesh generation and validation are performed by the C++ backend.
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section-heading geometry-stats-heading">
+        <div>
+            <h2>Mesh Statistics</h2>
+            <p>Computational mesh information from C++ backend</p>
+        </div>
+        <span class="panel-tag">LIVE API DATA</span>
+    </div>
+
+    <div class="stats-grid geometry-stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                
+                <span class="stat-label">MESH NODES</span>
+            </div>
+            <div class="stat-value" id="mesh-stat-nodes">--</div>
+            <div class="stat-footer">Computational grid nodes</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                
+                <span class="stat-label">ELEMENTS</span>
+            </div>
+            <div class="stat-value" id="mesh-stat-elements">--</div>
+            <div class="stat-footer">Tetrahedral elements</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                
+                <span class="stat-label">CONTROL VOLUMES</span>
+            </div>
+            <div class="stat-value" id="mesh-stat-volumes">--</div>
+            <div class="stat-footer">Cell-centred volumes</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                
+                <span class="stat-label">MESH VOLUME</span>
+            </div>
+            <div class="stat-value" id="mesh-stat-volume">--</div>
+            <div class="stat-footer">mm³ | Computational volume</div>
+        </div>
+
+    </div>
+
+    <div class="panel mesh-dimensions-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Grid Dimensions</h2>
+                <p>Structured grid subdivisions</p>
+            </div>
+            <span class="panel-tag">NX x NY x NZ</span>
+        </div>
+
+        <div class="mesh-dimensions-grid">
+
+            <div class="mesh-dimension-card">
+                <span>X DIRECTION</span>
+                <strong id="mesh-nx">--</strong>
+                <small>NX subdivisions</small>
+            </div>
+
+            <div class="mesh-dimension-card">
+                <span>Y DIRECTION</span>
+                <strong id="mesh-ny">--</strong>
+                <small>NY subdivisions</small>
+            </div>
+
+            <div class="mesh-dimension-card">
+                <span>Z DIRECTION</span>
+                <strong id="mesh-nz">--</strong>
+                <small>NZ subdivisions</small>
+            </div>
+
+        </div>
+
+        <div class="mesh-validation" id="mesh-validation">
+            Awaiting mesh generation.
+        </div>
+
+    </div>
+
+</section>
+<section id="fem-page" class="module-page hidden">
+
+    <div class="module-header">
+        <div>
+            <div class="eyebrow">INDEPENDENT THERMAL SOLVER</div>
+            <h1>Finite Element Method</h1>
+            <p>Configure and execute the FEM thermal simulation independently.</p>
+        </div>
+        <div class="live-badge"><span></span> SOLVER ENGINE</div>
+    </div>
+
+    <div class="thermal-layout">
+        <div class="panel thermal-config-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Finite Element Method Configuration</h2>
+                    <p>Configure parameters independently for FEM</p>
+                </div>
+                <span class="panel-tag">INPUT PARAMETERS</span>
+            </div>
+
+            <div class="thermal-input-grid">
+
+                <div class="parameter-group">
+                    <label for="fem-thermal-conductivity">Thermal Conductivity <span>W/(m·K)</span></label>
+                    <input type="number" id="fem-thermal-conductivity" value="205" min="0.001" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fem-thermal-hot">Hot Boundary Temperature <span>°C</span></label>
+                    <input type="number" id="fem-thermal-hot" value="80" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fem-thermal-cold">Cold Boundary Temperature <span>°C</span></label>
+                    <input type="number" id="fem-thermal-cold" value="25" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fem-thermal-generation">Heat Generation <span>W/m³</span></label>
+                    <input type="number" id="fem-thermal-generation" value="0" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fem-thermal-cell-size">Mesh Cell Size <span>mm</span></label>
+                    <input type="number" id="fem-thermal-cell-size" value="5" min="0.5" max="50" step="0.5">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fem-thermal-tolerance">Convergence Tolerance</label>
+                    <input type="number" id="fem-thermal-tolerance" value="0.000000001" min="0.000000000001" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fem-thermal-iterations">Maximum Iterations</label>
+                    <input type="number" id="fem-thermal-iterations" value="5000" min="1" max="100000" step="1">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fem-thermal-relaxation">Relaxation Factor</label>
+                    <input type="number" id="fem-thermal-relaxation" value="1" min="0.01" max="1.99" step="0.01">
+                </div>
+
+            </div>
+
+            <div class="thermal-action-row">
+                <button id="fem-run" class="primary-button">
+                    Run FEM Solver <span>→</span>
+                </button>
+
+                <button id="fem-reset" class="outline-button">
+                    Reset Parameters
+                </button>
+            </div>
+
+            <div class="parameter-note">Linear tetrahedral finite element formulation.</div>
+
+            <div class="execution-status" id="fem-execution-status">
+                <span class="execution-dot"></span>
+                Ready to execute simulation.
+            </div>
+
+        </div>
+    </div>
+
+    <div class="panel thermal-3d-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>FEM 3D Temperature Distribution</h2>
+                <p>Independent three-dimensional thermal visualization</p>
+            </div>
+            <span class="panel-tag" id="thermal-3d-solver-fem">WAITING</span>
+        </div>
+
+        <div class="thermal-model-card">
+            <div class="thermal-3d-viewport" id="thermal-3d-fem">
+                <div class="thermal-3d-loading">
+                    Run FEM to generate its temperature field.
+                </div>
+            </div>
+
+            <div class="thermal-3d-legend">
+                <span id="thermal-3d-fem-min">-- °C</span>
+                <div class="thermal-3d-gradient"></div>
+                <span id="thermal-3d-fem-max">-- °C</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="section-heading thermal-results-heading">
+        <div>
+            <h2>FEM Performance Metrics</h2>
+            <p>Numerical results and convergence information</p>
+        </div>
+        <span class="panel-tag">SOLVER RESULTS</span>
+    </div>
+
+    <div class="thermal-result-grid">
+        <div class="panel result-panel">
+
+            <div class="result-panel-heading">
+                <div class="thermal-solver-icon fem-symbol">F</div>
+                <strong>FEM Results</strong>
+            </div>
+
+            <div class="result-metrics">
+                <div><span>MINIMUM</span><strong id="fem-min">--</strong></div>
+                <div><span>MAXIMUM</span><strong id="fem-max">--</strong></div>
+                <div><span>AVERAGE</span><strong id="fem-avg">--</strong></div>
+                <div><span>EXECUTION</span><strong id="fem-time">--</strong></div>
+                <div><span>ITERATIONS</span><strong id="fem-iterations">--</strong></div>
+                <div><span>RESIDUAL</span><strong id="fem-residual">--</strong></div>
+                <div><span>ENERGY IMBALANCE</span><strong id="fem-energy">--</strong></div>
+                <div><span>ALGEBRAIC RESIDUAL</span><strong id="fem-algebraic">--</strong></div>
+            </div>
+
+            <div class="result-footer" id="fem-status">Not executed</div>
+
+        </div>
+    </div>
+
+</section>
+<section id="fdm-page" class="module-page hidden">
+
+    <div class="module-header">
+        <div>
+            <div class="eyebrow">INDEPENDENT THERMAL SOLVER</div>
+            <h1>Finite Difference Method</h1>
+            <p>Configure and execute the FDM thermal simulation independently.</p>
+        </div>
+        <div class="live-badge"><span></span> SOLVER ENGINE</div>
+    </div>
+
+    <div class="thermal-layout">
+        <div class="panel thermal-config-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Finite Difference Method Configuration</h2>
+                    <p>Configure parameters independently for FDM</p>
+                </div>
+                <span class="panel-tag">INPUT PARAMETERS</span>
+            </div>
+
+            <div class="thermal-input-grid">
+
+                <div class="parameter-group">
+                    <label for="fdm-thermal-conductivity">Thermal Conductivity <span>W/(m·K)</span></label>
+                    <input type="number" id="fdm-thermal-conductivity" value="205" min="0.001" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fdm-thermal-hot">Hot Boundary Temperature <span>°C</span></label>
+                    <input type="number" id="fdm-thermal-hot" value="80" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fdm-thermal-cold">Cold Boundary Temperature <span>°C</span></label>
+                    <input type="number" id="fdm-thermal-cold" value="25" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fdm-thermal-generation">Heat Generation <span>W/m³</span></label>
+                    <input type="number" id="fdm-thermal-generation" value="0" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fdm-thermal-cell-size">Mesh Cell Size <span>mm</span></label>
+                    <input type="number" id="fdm-thermal-cell-size" value="5" min="0.5" max="50" step="0.5">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fdm-thermal-tolerance">Convergence Tolerance</label>
+                    <input type="number" id="fdm-thermal-tolerance" value="0.000000001" min="0.000000000001" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fdm-thermal-iterations">Maximum Iterations</label>
+                    <input type="number" id="fdm-thermal-iterations" value="5000" min="1" max="100000" step="1">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fdm-thermal-relaxation">Relaxation Factor</label>
+                    <input type="number" id="fdm-thermal-relaxation" value="1" min="0.01" max="1.99" step="0.01">
+                </div>
+
+            </div>
+
+            <div class="thermal-action-row">
+                <button id="fdm-run" class="primary-button">
+                    Run FDM Solver <span>→</span>
+                </button>
+
+                <button id="fdm-reset" class="outline-button">
+                    Reset Parameters
+                </button>
+            </div>
+
+            <div class="parameter-note">Cell-centred finite difference formulation.</div>
+
+            <div class="execution-status" id="fdm-execution-status">
+                <span class="execution-dot"></span>
+                Ready to execute simulation.
+            </div>
+
+        </div>
+    </div>
+
+    <div class="panel thermal-3d-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>FDM 3D Temperature Distribution</h2>
+                <p>Independent three-dimensional thermal visualization</p>
+            </div>
+            <span class="panel-tag" id="thermal-3d-solver-fdm">WAITING</span>
+        </div>
+
+        <div class="thermal-model-card">
+            <div class="thermal-3d-viewport" id="thermal-3d-fdm">
+                <div class="thermal-3d-loading">
+                    Run FDM to generate its temperature field.
+                </div>
+            </div>
+
+            <div class="thermal-3d-legend">
+                <span id="thermal-3d-fdm-min">-- °C</span>
+                <div class="thermal-3d-gradient"></div>
+                <span id="thermal-3d-fdm-max">-- °C</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="section-heading thermal-results-heading">
+        <div>
+            <h2>FDM Performance Metrics</h2>
+            <p>Numerical results and convergence information</p>
+        </div>
+        <span class="panel-tag">SOLVER RESULTS</span>
+    </div>
+
+    <div class="thermal-result-grid">
+        <div class="panel result-panel">
+
+            <div class="result-panel-heading">
+                <div class="thermal-solver-icon fdm-symbol">F</div>
+                <strong>FDM Results</strong>
+            </div>
+
+            <div class="result-metrics">
+                <div><span>MINIMUM</span><strong id="fdm-min">--</strong></div>
+                <div><span>MAXIMUM</span><strong id="fdm-max">--</strong></div>
+                <div><span>AVERAGE</span><strong id="fdm-avg">--</strong></div>
+                <div><span>EXECUTION</span><strong id="fdm-time">--</strong></div>
+                <div><span>ITERATIONS</span><strong id="fdm-iterations">--</strong></div>
+                <div><span>RESIDUAL</span><strong id="fdm-residual">--</strong></div>
+                <div><span>ENERGY IMBALANCE</span><strong id="fdm-energy">--</strong></div>
+                <div><span>ALGEBRAIC RESIDUAL</span><strong id="fdm-algebraic">--</strong></div>
+            </div>
+
+            <div class="result-footer" id="fdm-status">Not executed</div>
+
+        </div>
+    </div>
+
+</section>
+<section id="fvm-page" class="module-page hidden">
+
+    <div class="module-header">
+        <div>
+            <div class="eyebrow">INDEPENDENT THERMAL SOLVER</div>
+            <h1>Finite Volume Method</h1>
+            <p>Configure and execute the FVM thermal simulation independently.</p>
+        </div>
+        <div class="live-badge"><span></span> SOLVER ENGINE</div>
+    </div>
+
+    <div class="thermal-layout">
+        <div class="panel thermal-config-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Finite Volume Method Configuration</h2>
+                    <p>Configure parameters independently for FVM</p>
+                </div>
+                <span class="panel-tag">INPUT PARAMETERS</span>
+            </div>
+
+            <div class="thermal-input-grid">
+
+                <div class="parameter-group">
+                    <label for="fvm-thermal-conductivity">Thermal Conductivity <span>W/(m·K)</span></label>
+                    <input type="number" id="fvm-thermal-conductivity" value="205" min="0.001" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fvm-thermal-hot">Hot Boundary Temperature <span>°C</span></label>
+                    <input type="number" id="fvm-thermal-hot" value="80" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fvm-thermal-cold">Cold Boundary Temperature <span>°C</span></label>
+                    <input type="number" id="fvm-thermal-cold" value="25" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fvm-thermal-generation">Heat Generation <span>W/m³</span></label>
+                    <input type="number" id="fvm-thermal-generation" value="0" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fvm-thermal-cell-size">Mesh Cell Size <span>mm</span></label>
+                    <input type="number" id="fvm-thermal-cell-size" value="5" min="0.5" max="50" step="0.5">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fvm-thermal-tolerance">Convergence Tolerance</label>
+                    <input type="number" id="fvm-thermal-tolerance" value="0.000000001" min="0.000000000001" step="any">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fvm-thermal-iterations">Maximum Iterations</label>
+                    <input type="number" id="fvm-thermal-iterations" value="5000" min="1" max="100000" step="1">
+                </div>
+
+                <div class="parameter-group">
+                    <label for="fvm-thermal-relaxation">Relaxation Factor</label>
+                    <input type="number" id="fvm-thermal-relaxation" value="1" min="0.01" max="1.99" step="0.01">
+                </div>
+
+            </div>
+
+            <div class="thermal-action-row">
+                <button id="fvm-run" class="primary-button">
+                    Run FVM Solver <span>→</span>
+                </button>
+
+                <button id="fvm-reset" class="outline-button">
+                    Reset Parameters
+                </button>
+            </div>
+
+            <div class="parameter-note">Cell-centred finite volume formulation.</div>
+
+            <div class="execution-status" id="fvm-execution-status">
+                <span class="execution-dot"></span>
+                Ready to execute simulation.
+            </div>
+
+        </div>
+    </div>
+
+    <div class="panel thermal-3d-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>FVM 3D Temperature Distribution</h2>
+                <p>Independent three-dimensional thermal visualization</p>
+            </div>
+            <span class="panel-tag" id="thermal-3d-solver-fvm">WAITING</span>
+        </div>
+
+        <div class="thermal-model-card">
+            <div class="thermal-3d-viewport" id="thermal-3d-fvm">
+                <div class="thermal-3d-loading">
+                    Run FVM to generate its temperature field.
+                </div>
+            </div>
+
+            <div class="thermal-3d-legend">
+                <span id="thermal-3d-fvm-min">-- °C</span>
+                <div class="thermal-3d-gradient"></div>
+                <span id="thermal-3d-fvm-max">-- °C</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="section-heading thermal-results-heading">
+        <div>
+            <h2>FVM Performance Metrics</h2>
+            <p>Numerical results and convergence information</p>
+        </div>
+        <span class="panel-tag">SOLVER RESULTS</span>
+    </div>
+
+    <div class="thermal-result-grid">
+        <div class="panel result-panel">
+
+            <div class="result-panel-heading">
+                <div class="thermal-solver-icon fvm-symbol">F</div>
+                <strong>FVM Results</strong>
+            </div>
+
+            <div class="result-metrics">
+                <div><span>MINIMUM</span><strong id="fvm-min">--</strong></div>
+                <div><span>MAXIMUM</span><strong id="fvm-max">--</strong></div>
+                <div><span>AVERAGE</span><strong id="fvm-avg">--</strong></div>
+                <div><span>EXECUTION</span><strong id="fvm-time">--</strong></div>
+                <div><span>ITERATIONS</span><strong id="fvm-iterations">--</strong></div>
+                <div><span>RESIDUAL</span><strong id="fvm-residual">--</strong></div>
+                <div><span>ENERGY IMBALANCE</span><strong id="fvm-energy">--</strong></div>
+                <div><span>ALGEBRAIC RESIDUAL</span><strong id="fvm-algebraic">--</strong></div>
+            </div>
+
+            <div class="result-footer" id="fvm-status">Not executed</div>
+
+        </div>
+    </div>
+
+</section>
+<section id="results-page" class="results-page hidden">
+
+    <div class="page-heading">
+        <div>
+            <div class="eyebrow">SIMULATION RESULTS WORKSPACE</div>
+            <h1>Results <span class="gradient-text">& Comparison</span></h1>
+            <p>Analyze numerical solver performance and compare simulation outcomes.</p>
+        </div>
+
+        <div class="results-actions">
+            <button id="refresh-results" class="secondary-btn"> Refresh</button>
+            <button id="export-results" class="primary-btn"> Export CSV</button>
+        </div>
+    </div>
+
+    <div class="results-section results-3d-section">
+    <div class="section-heading">
+        <div>
+            <h2>3D Temperature Field Comparison</h2>
+            <p>Side-by-side visualization using a shared temperature colour scale</p>
+        </div>
+        <span class="section-tag">COMMON SCALE</span>
+    </div>
+
+    <div class="thermal-model-grid">
+        <div class="thermal-model-card">
+            <div class="thermal-model-heading">
+                <h3>FEM</h3>
+                <span class="panel-tag" id="comparison-3d-status-fem">NOT RUN</span>
+            </div>
+            <div class="thermal-3d-viewport comparison-3d-viewport" id="comparison-3d-fem">
+                <div class="thermal-3d-loading">FEM results will appear here.</div>
+            </div>
+            <div class="thermal-3d-legend">
+                <span id="comparison-3d-fem-min">-- °C</span>
+                <div class="thermal-3d-gradient"></div>
+                <span id="comparison-3d-fem-max">-- °C</span>
+            </div>
+        </div>
+
+        <div class="thermal-model-card">
+            <div class="thermal-model-heading">
+                <h3>FDM</h3>
+                <span class="panel-tag" id="comparison-3d-status-fdm">NOT RUN</span>
+            </div>
+            <div class="thermal-3d-viewport comparison-3d-viewport" id="comparison-3d-fdm">
+                <div class="thermal-3d-loading">FDM results will appear here.</div>
+            </div>
+            <div class="thermal-3d-legend">
+                <span id="comparison-3d-fdm-min">-- °C</span>
+                <div class="thermal-3d-gradient"></div>
+                <span id="comparison-3d-fdm-max">-- °C</span>
+            </div>
+        </div>
+
+        <div class="thermal-model-card">
+            <div class="thermal-model-heading">
+                <h3>FVM</h3>
+                <span class="panel-tag" id="comparison-3d-status-fvm">NOT RUN</span>
+            </div>
+            <div class="thermal-3d-viewport comparison-3d-viewport" id="comparison-3d-fvm">
+                <div class="thermal-3d-loading">FVM results will appear here.</div>
+            </div>
+            <div class="thermal-3d-legend">
+                <span id="comparison-3d-fvm-min">-- °C</span>
+                <div class="thermal-3d-gradient"></div>
+                <span id="comparison-3d-fvm-max">-- °C</span>
+            </div>
+        </div>
+    </div>
+
+    <p class="thermal-comparison-note">
+        Blue indicates lower temperature; red indicates higher temperature.
+        All executed solvers use the same temperature range for comparison.
+    </p>
+</div>
+<div id="results-status" class="results-status">
+        Waiting for simulation results. Run FEM, FDM or FVM from their independent solver pages.
+    </div>
+
+    <div class="results-section">
+        <div class="section-heading">
+            <div>
+                <h2>Temperature Distribution</h2>
+                <p>Temperature profile comparison across the executed solvers</p>
+            </div>
+            <span class="section-tag">CELSIUS</span>
+        </div>
+
+        <div class="panel thermal-chart-panel">
+            <div class="chart-legend">
+                <span class="legend-fem">FEM</span>
+                <span class="legend-fdm">FDM</span>
+                <span class="legend-fvm">FVM</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="thermal-chart"></canvas>
+                <div id="thermal-chart-empty" class="chart-empty">
+                    Run a solver to display its temperature distribution.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-section">
+        <div class="section-heading">
+            <div>
+                <h2>Solver Performance Overview</h2>
+                <p>Live metrics returned by the C++ simulation engine</p>
+            </div>
+            <span class="section-tag">LIVE API DATA</span>
+        </div>
+
+        <div class="results-winner-grid">
+            <div class="results-winner-card">
+                <span>FASTEST SOLVER</span>
+                <strong id="winner-fastest">--</strong>
+                <small>Lowest execution time</small>
+            </div>
+
+            <div class="results-winner-card">
+                <span>LOWEST RESIDUAL</span>
+                <strong id="winner-residual">--</strong>
+                <small>Lowest relative algebraic residual</small>
+            </div>
+
+            <div class="results-winner-card">
+                <span>BEST ENERGY BALANCE</span>
+                <strong id="winner-energy">--</strong>
+                <small>Lowest energy imbalance</small>
+            </div>
+        </div>
+
+        <div id="solver-comparison-cards" class="solver-comparison-grid">
+
+            <div class="results-card">
+                <h3>FEM</h3>
+                <p>Waiting for results...</p>
+            </div>
+
+            <div class="results-card">
+                <h3>FDM</h3>
+                <p>Waiting for results...</p>
+            </div>
+
+            <div class="results-card">
+                <h3>FVM</h3>
+                <p>Waiting for results...</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="results-section">
+        <div class="section-heading">
+            <div>
+                <h2>Execution Time Comparison</h2>
+                <p>Computational execution time for each numerical method</p>
+            </div>
+            <span class="section-tag">MILLISECONDS</span>
+        </div>
+
+        <div class="results-card results-chart-card">
+            <div id="execution-chart" class="execution-chart">
+                <p>Run all solvers to display execution comparison.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-section">
+        <div class="section-heading">
+            <div>
+                <h2>Temperature Comparison</h2>
+                <p>Average temperature differences between numerical methods</p>
+            </div>
+            <span class="section-tag">CELSIUS</span>
+        </div>
+
+        <div class="results-card">
+            <div class="table-wrapper">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Solver A</th>
+                            <th>Solver B</th>
+                            <th>Temperature Difference</th>
+                            <th>Difference (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="temperature-differences">
+                        <tr>
+                            <td colspan="4">No comparison data available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-section">
+        <div class="section-heading">
+            <div>
+                <h2>Numerical Diagnostics</h2>
+                <p>Convergence, energy balance and algebraic residual validation</p>
+            </div>
+            <span class="section-tag">VALIDATION</span>
+        </div>
+
+        <div class="results-card">
+            <div class="table-wrapper">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Solver</th>
+                            <th>Iterations</th>
+                            <th>Relative Residual</th>
+                            <th>Energy Imbalance (W)</th>
+                            <th>Convergence</th>
+                            <th>Energy Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="diagnostics-table">
+                        <tr>
+                            <td colspan="6">No diagnostics available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-footer">
+        ThermoSim Studio | Results generated by the C++ simulation backend
+    </div>
+
+</section>
+
+<section id="placeholder-page" class="placeholder-page hidden">
+
+            <div class="placeholder-content">
+                
+                <div class="eyebrow">WORKSPACE MODULE</div>
+                <h1 id="placeholder-title">Module</h1>
+                <p id="placeholder-description">
+                    This module is being prepared.
+                </p>
+                <div class="coming-soon">DEVELOPMENT IN PROGRESS</div>
+                <button class="primary-button" data-page="dashboard">
+                     Back to Dashboard
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/mesh.js"></script>
+<script src="js/thermal-visualization.js"></script>
+<script src="js/thermal.js"></script>
+<script src="js/results.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

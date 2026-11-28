@@ -1,0 +1,151 @@
+﻿<section id="results-page" class="results-page hidden">
+
+    <div class="page-heading">
+        <div>
+            <div class="eyebrow">SIMULATION RESULTS WORKSPACE</div>
+            <h1>Results <span class="gradient-text">& Comparison</span></h1>
+            <p>Analyze numerical solver performance and compare simulation outcomes.</p>
+        </div>
+
+        <div class="results-actions">
+            <button id="refresh-results" class="secondary-btn">↻ Refresh</button>
+            <button id="export-results" class="primary-btn">↓ Export CSV</button>
+        </div>
+    </div>
+
+    <div id="results-status" class="results-status">
+        Waiting for simulation results. Run all three solvers in Thermal Analysis.
+    </div>
+
+    <div class="results-section">
+        <div class="section-heading">
+            <div>
+                <h2>Solver Performance Overview</h2>
+                <p>Live metrics returned by the C++ simulation engine</p>
+            </div>
+            <span class="section-tag">LIVE API DATA</span>
+        </div>
+
+        <div class="results-winner-grid">
+            <div class="results-winner-card">
+                <span>FASTEST SOLVER</span>
+                <strong id="winner-fastest">--</strong>
+                <small>Lowest execution time</small>
+            </div>
+
+            <div class="results-winner-card">
+                <span>LOWEST RESIDUAL</span>
+                <strong id="winner-residual">--</strong>
+                <small>Lowest relative algebraic residual</small>
+            </div>
+
+            <div class="results-winner-card">
+                <span>BEST ENERGY BALANCE</span>
+                <strong id="winner-energy">--</strong>
+                <small>Lowest energy imbalance</small>
+            </div>
+        </div>
+
+        <div id="solver-comparison-cards" class="solver-comparison-grid">
+
+            <div class="results-card">
+                <h3>FEM</h3>
+                <p>Waiting for results...</p>
+            </div>
+
+            <div class="results-card">
+                <h3>FDM</h3>
+                <p>Waiting for results...</p>
+            </div>
+
+            <div class="results-card">
+                <h3>FVM</h3>
+                <p>Waiting for results...</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="results-section">
+        <div class="section-heading">
+            <div>
+                <h2>Execution Time Comparison</h2>
+                <p>Computational execution time for each numerical method</p>
+            </div>
+            <span class="section-tag">MILLISECONDS</span>
+        </div>
+
+        <div class="results-card results-chart-card">
+            <div id="execution-chart" class="execution-chart">
+                <p>Run all solvers to display execution comparison.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-section">
+        <div class="section-heading">
+            <div>
+                <h2>Temperature Comparison</h2>
+                <p>Average temperature differences between numerical methods</p>
+            </div>
+            <span class="section-tag">CELSIUS</span>
+        </div>
+
+        <div class="results-card">
+            <div class="table-wrapper">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Solver A</th>
+                            <th>Solver B</th>
+                            <th>Temperature Difference</th>
+                            <th>Difference (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="temperature-differences">
+                        <tr>
+                            <td colspan="4">No comparison data available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-section">
+        <div class="section-heading">
+            <div>
+                <h2>Numerical Diagnostics</h2>
+                <p>Convergence, energy balance and algebraic residual validation</p>
+            </div>
+            <span class="section-tag">VALIDATION</span>
+        </div>
+
+        <div class="results-card">
+            <div class="table-wrapper">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Solver</th>
+                            <th>Iterations</th>
+                            <th>Relative Residual</th>
+                            <th>Energy Imbalance (W)</th>
+                            <th>Convergence</th>
+                            <th>Energy Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="diagnostics-table">
+                        <tr>
+                            <td colspan="6">No diagnostics available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-footer">
+        ThermoSim Studio · Results generated by the C++ simulation backend
+    </div>
+
+</section>

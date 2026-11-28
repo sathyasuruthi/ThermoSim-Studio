@@ -1,0 +1,361 @@
+﻿.results-page {
+    width: 100%;
+}
+
+.results-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.results-status {
+    padding: 16px 20px;
+    margin: 24px 0;
+    background: #172438;
+    border: 1px solid #263b55;
+    border-radius: 12px;
+    color: #91a9c8;
+    font-size: 13px;
+}
+
+.results-status.success {
+    color: #4bd6a0;
+    border-color: #235a49;
+    background: #102c29;
+}
+
+.results-status.error {
+    color: #ff8490;
+    border-color: #60313c;
+    background: #301c28;
+}
+
+.results-section {
+    margin-top: 34px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    margin: 0 0 7px;
+}
+
+.section-heading p {
+    color: #8ca7c9;
+    font-size: 13px;
+    margin: 0;
+}
+
+.section-tag {
+    background: #29264c;
+    color: #a99aff;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.results-winner-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.results-winner-card,
+.results-card {
+    background: #111c2d;
+    border: 1px solid #26384f;
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.results-winner-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.results-winner-card span {
+    color: #8ca7c9;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.results-winner-card strong {
+    color: #a995ff;
+    font-size: 27px;
+}
+
+.results-winner-card small {
+    color: #8ca7c9;
+    font-size: 12px;
+}
+
+.solver-comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.solver-card-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #26384f;
+    margin-bottom: 17px;
+}
+
+.solver-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 18px;
+    background: #29264c;
+    color: #a995ff;
+}
+
+.solver-card-title h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.solver-metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 19px 12px;
+}
+
+.solver-metric span,
+.diagnostic-label {
+    display: block;
+    color: #829ec2;
+    font-size: 10px;
+    letter-spacing: .7px;
+    margin-bottom: 8px;
+}
+
+.solver-metric strong {
+    font-size: 14px;
+    color: #f2f6ff;
+    overflow-wrap: anywhere;
+}
+
+.solver-card-footer {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #26384f;
+    color: #4bd6a0;
+    font-size: 12px;
+}
+
+.results-chart-card {
+    min-height: 240px;
+}
+
+.execution-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    padding: 15px 5px;
+}
+
+.chart-row {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr) 105px;
+    align-items: center;
+    gap: 14px;
+}
+
+.chart-label {
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.chart-track {
+    height: 15px;
+    background: #1b2a40;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.chart-bar {
+    height: 100%;
+    border-radius: 20px;
+    min-width: 2px;
+    background: linear-gradient(90deg, #8270ec, #5795f1);
+    transition: width .4s ease;
+}
+
+.chart-value {
+    color: #dce7f8;
+    font-size: 12px;
+    text-align: right;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.results-table th,
+.results-table td {
+    text-align: left;
+    padding: 16px 14px;
+    border-bottom: 1px solid #26384f;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.results-table th {
+    color: #91a9c8;
+    font-size: 10px;
+    letter-spacing: .6px;
+}
+
+.results-table td {
+    color: #e4ecfa;
+}
+
+.validation-good {
+    color: #4bd6a0 !important;
+}
+
+.validation-bad {
+    color: #ff8490 !important;
+}
+
+.results-footer {
+    margin-top: 35px;
+    padding: 20px 0;
+    color: #738cab;
+    font-size: 11px;
+    border-top: 1px solid #26384f;
+}
+
+@media (max-width: 950px) {
+    .results-winner-grid,
+    .solver-comparison-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 620px) {
+    .results-winner-grid,
+    .solver-comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .chart-row {
+        grid-template-columns: 40px minmax(0, 1fr) 85px;
+        gap: 8px;
+    }
+}
+
+/* RESULTS PAGE LAYOUT FIX */
+.results-page {
+    width: 100%;
+    padding: 38px 42px 48px;
+    box-sizing: border-box;
+}
+
+.results-page .page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.results-page .page-heading h1 {
+    font-size: clamp(28px, 3vw, 40px);
+    margin: 10px 0;
+    color: #f2f6ff;
+}
+
+.results-page .page-heading p {
+    color: #8ca7c9;
+    font-size: 14px;
+    margin: 0;
+}
+
+.results-page .results-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.results-page .results-actions button {
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.results-page .results-actions .secondary-btn {
+    background: #172438;
+    color: #dce7f8;
+    border: 1px solid #30435e;
+}
+
+.results-page .results-actions .primary-btn {
+    background: linear-gradient(110deg, #7864e8, #528ce8);
+    color: white;
+    border: none;
+}
+
+.results-page .results-actions button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.results-page .results-section {
+    margin-top: 34px;
+}
+
+.results-page .results-card,
+.results-page .results-winner-card {
+    box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+    .results-page {
+        padding: 28px 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .results-page {
+        padding: 22px 16px;
+    }
+
+    .results-page .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,41 @@
+﻿:root {
+    --bg: #090e18;
+    --sidebar: #0d1421;
+    --panel: #111b2b;
+    --panel-hover: #162338;
+    --border: #233248;
+    --text: #edf3fc;
+    --muted: #8494ab;
+    --purple: #9b8cff;
+    --blue: #65a8ff;
+    --cyan: #4dd6d0;
+    --orange: #ffad70;
+    --green: #4bd6a0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+::selection {
+    background: #7565d9;
+    color: white;
+}

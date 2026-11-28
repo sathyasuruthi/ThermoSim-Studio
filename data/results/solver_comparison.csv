@@ -1,0 +1,9 @@
+Solver,Temperature_Count,Minimum_Temperature_C,Maximum_Temperature_C,Average_Temperature_C,Execution_Time_ms,Iterations,Residual,Temperature_Change_Residual,Algebraic_Residual_Max_W,Algebraic_Residual_L2_W,Relative_Residual,Energy_Imbalance,Converged,Energy_Balanced
+FEM,3150,25.00000000,80.00000000,58.56818610,627.45350000,114,0.00000085,,,,,0.00000019,YES,YES
+FDM,1480,29.12452758,79.70542253,60.06854814,57.19520000,175,0.00000000,0.00000000,0.00000000,0.00000001,0.00000000,0.00000040,YES,YES
+FVM,1480,29.12452758,79.70542253,60.06854814,47.67790000,175,0.00000000,0.00000000,0.00000000,0.00000001,0.00000000,0.00000040,YES,YES
+
+Solver_A,Solver_B,Average_Temperature_Difference_C,Average_Temperature_Difference_Percent
+FEM,FDM,1.50036205,2.49774981
+FEM,FVM,1.50036205,2.49774981
+FDM,FVM,0.00000000,0.00000000

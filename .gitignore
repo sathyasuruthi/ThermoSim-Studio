@@ -1,0 +1,59 @@
+﻿# Build files
+build/
+*.obj
+*.o
+*.exe
+*.dll
+*.a
+
+# Backups
+backup/
+backups/
+backup_*/
+backup_solver_pages_*/
+*.backup
+*.before*
+
+# Temporary files
+build_error.txt
+compiler_stderr.txt
+compiler_full_log.txt
+compiler_test.cpp
+
+# IDE and environment
+.vscode/
+.idea/
+.venv/
+venv/
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Debug and compiler logs
+*.log
+build_error*.txt
+build_errors*.txt
+compiler_*.txt
+gcc_log.txt
+router_source.txt
+
+# Temporary audit files
+scientific_audit_remaining.txt
+solver_audit.txt
+
+# Backup files
+*.backup*
+*.bak
+*.patchbackup*
+*.before*
+*.backup_*
+
+# Temporary test files
+write_test.txt
+
+# Ignore all backup files
+*.bak*
