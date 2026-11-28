@@ -1,4 +1,4 @@
-﻿const API_BASE = "http://127.0.0.1:8780";
+﻿const API_BASE = "https://thermosim-studio-1.onrender.com";
 
 async function apiRequest(endpoint, options = {}) {
     const response = await fetch(`${API_BASE}${endpoint}`, {
