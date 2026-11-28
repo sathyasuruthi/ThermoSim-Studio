@@ -1,4 +1,4 @@
-﻿#include "api/server.hpp"
+#include "api/server.hpp"
 #include "api/router.hpp"
 
 #include <algorithm>
@@ -9,9 +9,79 @@
 
 #ifdef _WIN32
 #include <ws2tcpip.h>
+#else
+#include <arpa/inet.h>
+#include <cerrno>
+#include <csignal>
+#include <cstring>
+#include <netinet/in.h>
+#include <sys/socket.h>
+#include <unistd.h>
 #endif
 
 namespace {
+
+#ifdef _WIN32
+constexpr HttpServer::SocketHandle INVALID_SOCKET_HANDLE = INVALID_SOCKET;
+
+void closeSocket(HttpServer::SocketHandle socketHandle) {
+    if (socketHandle != INVALID_SOCKET_HANDLE) {
+        closesocket(socketHandle);
+    }
+}
+
+bool isSocketError(int result) {
+    return result == SOCKET_ERROR;
+}
+
+std::string lastSocketError() {
+    return std::to_string(WSAGetLastError());
+}
+#else
+constexpr HttpServer::SocketHandle INVALID_SOCKET_HANDLE = -1;
+
+void closeSocket(HttpServer::SocketHandle socketHandle) {
+    if (socketHandle != INVALID_SOCKET_HANDLE) {
+        close(socketHandle);
+    }
+}
+
+bool isSocketError(int result) {
+    return result < 0;
+}
+
+std::string lastSocketError() {
+    return std::string(std::strerror(errno)) +
+           " (" + std::to_string(errno) + ")";
+}
+#endif
+
+struct PlatformSocketGuard {
+    bool initialized = false;
+
+    bool init() {
+#ifdef _WIN32
+        WSADATA wsaData{};
+        if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0) {
+            std::cerr << "Winsock initialization failed.\n";
+            return false;
+        }
+        initialized = true;
+#else
+        std::signal(SIGPIPE, SIG_IGN);
+        initialized = true;
+#endif
+        return true;
+    }
+
+    ~PlatformSocketGuard() {
+#ifdef _WIN32
+        if (initialized) {
+            WSACleanup();
+        }
+#endif
+    }
+};
 
 std::string trim(const std::string& value) {
     const auto first = value.find_first_not_of(" \t\r\n");
@@ -52,108 +122,113 @@ std::string statusText(int code) {
 
 }
 
-HttpServer::HttpServer(unsigned short port)
-    : port_(port) {
+HttpServer::HttpServer(
+    unsigned short port,
+    const std::string& bindAddress
+)
+    : port_(port),
+      bindAddress_(bindAddress.empty() ? "127.0.0.1" : bindAddress) {
 }
 
 bool HttpServer::start() {
+    PlatformSocketGuard socketGuard;
 
-#ifdef _WIN32
-
-    WSADATA wsaData{};
-
-    if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0) {
-        std::cerr << "Winsock initialization failed.\n";
+    if (!socketGuard.init()) {
         return false;
     }
 
-    SOCKET serverSocket = socket(
+    SocketHandle serverSocket = socket(
         AF_INET,
         SOCK_STREAM,
         IPPROTO_TCP
     );
 
-    if (serverSocket == INVALID_SOCKET) {
-        std::cerr << "Socket creation failed.\n";
-        WSACleanup();
+    if (serverSocket == INVALID_SOCKET_HANDLE) {
+        std::cerr << "Socket creation failed: "
+                  << lastSocketError() << '\n';
         return false;
     }
+
+#ifndef _WIN32
+    int reuseAddr = 1;
+    if (setsockopt(
+            serverSocket,
+            SOL_SOCKET,
+            SO_REUSEADDR,
+            &reuseAddr,
+            sizeof(reuseAddr)
+        ) < 0) {
+        std::cerr << "setsockopt(SO_REUSEADDR) failed: "
+                  << lastSocketError() << '\n';
+    }
+#endif
 
     sockaddr_in address{};
 
     address.sin_family = AF_INET;
     address.sin_port = htons(port_);
 
-    inet_pton(
-        AF_INET,
-        "127.0.0.1",
-        &address.sin_addr
-    );
-
-    if (bind(
-        serverSocket,
-        reinterpret_cast<sockaddr*>(&address),
-        sizeof(address)
-    ) == SOCKET_ERROR) {
-
-        std::cerr << "Bind failed: "
-                  << WSAGetLastError() << '\n';
-
-        closesocket(serverSocket);
-        WSACleanup();
-
+    if (inet_pton(
+            AF_INET,
+            bindAddress_.c_str(),
+            &address.sin_addr
+        ) != 1) {
+        std::cerr << "Invalid bind address: "
+                  << bindAddress_ << '\n';
+        closeSocket(serverSocket);
         return false;
     }
 
-    if (listen(serverSocket, SOMAXCONN) == SOCKET_ERROR) {
-        std::cerr << "Listen failed.\n";
+    if (isSocketError(bind(
+            serverSocket,
+            reinterpret_cast<sockaddr*>(&address),
+            sizeof(address)
+        ))) {
 
-        closesocket(serverSocket);
-        WSACleanup();
+        std::cerr << "Bind failed: "
+                  << lastSocketError() << '\n';
 
+        closeSocket(serverSocket);
+        return false;
+    }
+
+    if (isSocketError(listen(serverSocket, SOMAXCONN))) {
+        std::cerr << "Listen failed: "
+                  << lastSocketError() << '\n';
+
+        closeSocket(serverSocket);
         return false;
     }
 
     std::cout << "\n====================================\n";
     std::cout << "       THERMOSIM STUDIO SERVER\n";
     std::cout << "====================================\n";
-    std::cout << "Server: http://127.0.0.1:"
+    std::cout << "Server: http://" << bindAddress_ << ":"
               << port_ << "/\n";
-    std::cout << "Health: http://127.0.0.1:"
+    std::cout << "Health: http://" << bindAddress_ << ":"
               << port_ << "/api/health\n";
-    std::cout << "\nWaiting for requests...\n";
+    std::cout << "\nWaiting for requests..." << std::endl;
 
     while (true) {
-        SOCKET clientSocket = accept(
+        SocketHandle clientSocket = accept(
             serverSocket,
             nullptr,
             nullptr
         );
 
-        if (clientSocket == INVALID_SOCKET) {
+        if (clientSocket == INVALID_SOCKET_HANDLE) {
             continue;
         }
 
         handleClient(clientSocket);
-        closesocket(clientSocket);
+        closeSocket(clientSocket);
     }
 
-    closesocket(serverSocket);
-    WSACleanup();
-
+    closeSocket(serverSocket);
     return true;
-
-#else
-
-    std::cerr << "This backend currently supports Windows only.\n";
-    return false;
-
-#endif
 }
 
-#ifdef _WIN32
-
-void HttpServer::handleClient(SOCKET clientSocket) {
+void HttpServer::handleClient(SocketHandle clientSocket) {
 
     constexpr std::size_t MAX_REQUEST_SIZE =
         2 * 1024 * 1024;
@@ -165,16 +240,33 @@ void HttpServer::handleClient(SOCKET clientSocket) {
     std::size_t contentLength = 0;
 
     while (true) {
+#ifdef _WIN32
         const int received = recv(
             clientSocket,
             buffer,
-            sizeof(buffer),
+            static_cast<int>(sizeof(buffer)),
             0
         );
 
         if (received <= 0) {
             return;
         }
+#else
+        const ssize_t received = recv(
+            clientSocket,
+            buffer,
+            sizeof(buffer),
+            0
+        );
+
+        if (received < 0 && errno == EINTR) {
+            continue;
+        }
+
+        if (received <= 0) {
+            return;
+        }
+#endif
 
         request.append(buffer, static_cast<std::size_t>(received));
 
@@ -294,6 +386,7 @@ void HttpServer::handleClient(SOCKET clientSocket) {
     std::size_t totalSent = 0;
 
     while (totalSent < output.size()) {
+#ifdef _WIN32
         const int sent = send(
             clientSocket,
             output.c_str() + totalSent,
@@ -304,13 +397,32 @@ void HttpServer::handleClient(SOCKET clientSocket) {
         if (sent == SOCKET_ERROR || sent == 0) {
             break;
         }
+#else
+#ifdef MSG_NOSIGNAL
+        constexpr int sendFlags = MSG_NOSIGNAL;
+#else
+        constexpr int sendFlags = 0;
+#endif
+        const ssize_t sent = send(
+            clientSocket,
+            output.c_str() + totalSent,
+            output.size() - totalSent,
+            sendFlags
+        );
+
+        if (sent < 0 && errno == EINTR) {
+            continue;
+        }
+
+        if (sent <= 0) {
+            break;
+        }
+#endif
 
         totalSent += static_cast<std::size_t>(sent);
     }
 
     std::cout << "Processed "
               << apiResponse.statusCode
-              << " response.\n";
+              << " response." << std::endl;
 }
-
-#endif

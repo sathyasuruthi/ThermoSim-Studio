@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.20)
 
 project(ThermoSimStudio VERSION 1.0.0 LANGUAGES CXX)
 
@@ -83,6 +83,9 @@ add_executable(AnalyticalBenchmarkTests
 target_include_directories(AnalyticalBenchmarkTests PRIVATE include)
 if(WIN32)
     target_link_libraries(ThermoSimStudio PRIVATE ws2_32)
+elseif(UNIX)
+    find_package(Threads REQUIRED)
+    target_link_libraries(ThermoSimStudio PRIVATE Threads::Threads)
 endif()
 
 if(MSVC)

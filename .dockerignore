@@ -1,0 +1,52 @@
+# Build outputs and compiled binaries
+build/
+*.exe
+*.obj
+*.o
+*.a
+*.dll
+compiler_test.cpp
+
+# Backups and temporary audit/log files
+backup/
+backups/
+backup_*/
+backup_solver_pages_*/
+deployment_backup/
+*.backup*
+*.bak*
+*.before*
+*.patchbackup*
+*.log
+build_error*.txt
+build_errors*.txt
+compiler_*.txt
+gcc_log.txt
+router_source.txt
+scientific_audit_remaining.txt
+solver_audit.txt
+write_test.txt
+
+# Non-backend and runtime output directories
+frontend/
+docs/
+data/
+results/
+README.md
+CMakePresets.json
+
+# VCS, IDE, environment, and OS files
+.git/
+.gitignore
+.vscode/
+.idea/
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+
